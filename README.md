@@ -25,4 +25,8 @@ Python 3.11.2，依赖标准库。默认 Docker 为 API、网关、工作进程�
 5. 标本收进柜间移交箱后，在线只显示待展。第二工位验封，在 `CAB-A20` 重新获当前现场状态。
 6. 新请求按 rainbow lamp 查到新柜，经二次确认得前台方向单。后来闭厅或变版都会标记旧方向单不再有效。
 
+## 研学团路线
+
+研学团报想看的矿名，老师定起点与最多逛几个柜。`plan-tour` 按现行俗名词典和来处（地域/厅）认矿，歧义词返回候选并留待 `confirm-tour-term`；路线只排开放厅的在展柜，先最大化覆盖矿种、再最小化换厅，装不下的矿种在 `read-tour` 的 `missed`/`sacrificed` 里写明缘由。闭厅或移柜后 `replan-tour` 重排余程；`check-in-cabinet` 以 `arrival_ref` 幂等记账，迟到记录按所领路线版本认账、补扣后重排，重试不重复扣柜。完整口径见 [研学团路线与到柜台账](docs/study-tour.md)，`python3 -m app tour-demo` 可回放全流程。
+
 源码为 `domain/`，SQLite 业务结构在 `domain/schema.sql` 及迁移目录。管理试验与展柜指引口径见 [导览和交接](docs/visitor-flow.md)。种子初始化独立于现场记录。许可证见 [LICENSE](LICENSE)。

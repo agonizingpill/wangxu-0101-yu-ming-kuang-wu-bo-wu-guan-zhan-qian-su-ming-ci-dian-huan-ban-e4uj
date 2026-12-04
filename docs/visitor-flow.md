@@ -25,3 +25,7 @@ python3 -m app call search --body '{"request_id":"ASK-V01","query":"lamp crystal
 python3 -m app call print-directions --role operator --body '{"request_id":"ASK-V01","accession":"JG-F01","slip_ref":"SIGN-V01"}'
 python3 -m app call read-directions --body '{"request_id":"ASK-V01"}'
 ```
+
+## 研学团路线
+
+研学团把矿名清单、起点和柜额度交给工位后，`plan-tour` 复用同一套俗名解析与当前柜位投影生成有序路线；歧义词不自动选矿，经 `confirm-tour-term` 确认后出新版本。到柜用 `check-in-cabinet` 记 `arrival_ref`，按记录携带的 `route_ref`（队伍当时领的版本）认账并扣额度；闭厅、移柜后 `replan-tour` 只重排未逛余程，已报到柜照扣且重试不重复扣。`read-tour` 返回当下路线、额度、已报到柜和每条漏看的缘由（歧义、未收录、闭厅、在途、入库、额度取舍）。命令与字段口径见 [研学团路线与到柜台账](study-tour.md)。
